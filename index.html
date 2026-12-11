@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Data Mahasiswa - SIAKAD Mini</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+
+        .navbar {
+            background-color: #0d6efd;
+        }
+
+        .sidebar {
+            min-height: 100vh;
+            background-color: white;
+        }
+
+        .main-content {
+            padding: 30px;
+        }
+
+        .card {
+            border: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .table th,
+        .table td {
+            vertical-align: middle;
+        }
+
+        @media (min-width: 992px) {
+            .sidebar {
+                position: sticky;
+                top: 56px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark sticky-top">
+    <div class="container-fluid">
+        <button class="btn btn-outline-light btn-sm d-lg-none"
+                type="button"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#sidebar">
+            Menu
+        </button>
+
+        <a class="navbar-brand ms-2" href="#">SIAKAD Mini</a>
+        <span class="navbar-text text-white">Admin Prodi</span>
+    </div>
+</nav>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- SIDEBAR -->
+        <aside class="col-lg-2 p-0 border-end bg-white">
+
+            <div class="offcanvas-lg offcanvas-start"
+                 tabindex="-1"
+                 id="sidebar">
+
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title">Menu SIAKAD</h5>
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="offcanvas">
+                    </button>
+                </div>
+
+                <div class="offcanvas-body">
+                    <nav class="nav nav-pills flex-column">
+                        <a class="nav-link" href="#">Dashboard</a>
+                        <a class="nav-link active" href="#">Mahasiswa</a>
+                        <a class="nav-link" href="#">Nilai</a>
+                        <a class="nav-link" href="#">Pengaturan</a>
+                    </nav>
+                </div>
+
+            </div>
+        </aside>
+
+        <!-- KONTEN UTAMA -->
+        <main class="col-lg-10 main-content">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h3">Data Mahasiswa</h1>
+                <span class="badge text-bg-primary">Tahun Akademik 2026/2027</span>
+            </div>
+
+            <!-- SOAL 1: CARD MAHASISWA TERBARU -->
+            <div class="card mb-4">
+                <div class="card-header bg-white">
+                    <h2 class="h5 mb-0">Mahasiswa Terbaru</h2>
+                </div>
+
+                <ul class="list-group list-group-flush">
+
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Rina Aulia
+                        <span class="badge text-bg-primary rounded-pill">Angkatan 2026</span>
+                    </li>
+
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Fajar Nugroho
+                        <span class="badge text-bg-success rounded-pill">Angkatan 2025</span>
+                    </li>
+
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Siti Rahma
+                        <span class="badge text-bg-info rounded-pill">Angkatan 2026</span>
+                    </li>
+
+                </ul>
+            </div>
+
+            <!-- SOAL 3 DAN 4: PENCARIAN DAN FILTER -->
+            <div class="card mb-4">
+                <div class="card-body">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-7">
+                            <label for="cari" class="form-label">
+                                Cari NIM atau Nama
+                            </label>
+
+                            <input type="search"
+                                   id="cari"
+                                   class="form-control"
+                                   placeholder="Masukkan NIM atau nama mahasiswa">
+                        </div>
+
+                        <div class="col-md-5">
+                            <label for="filterStatus" class="form-label">
+                                Filter Status
+                            </label>
+
+                            <select id="filterStatus" class="form-select">
+                                <option value="semua">Semua</option>
+                                <option value="aktif">Aktif</option>
+                                <option value="cuti">Cuti</option>
+                                <option value="non-aktif">Non-aktif</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <p id="infoCari"
+                       class="small text-secondary mt-3 mb-0"
+                       aria-live="polite">
+                    </p>
+
+                </div>
+            </div>
+
+            <!-- TABEL MAHASISWA -->
+            <div class="card">
+
+                <div class="card-header bg-white">
+                    <h2 class="h5 mb-0">Daftar Mahasiswa</h2>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle mb-0"
+                           id="tabelMhs">
+
+                        <caption class="px-3">
+                            Daftar mahasiswa terdaftar di SIAKAD Mini.
+                        </caption>
+
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col">NIM</th>
+                                <th scope="col">Nama</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>2310010001</td>
+                                <th scope="row">Rina Aulia</th>
+                                <td>
+                                    <span class="badge text-bg-success">Aktif</span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-primary btn-sm"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modalDetail"
+                                            data-nim="2310010001"
+                                            data-nama="Rina Aulia">
+                                        Detail
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>2310010002</td>
+                                <th scope="row">Fajar Nugroho</th>
+                                <td>
+                                    <span class="badge text-bg-warning">Cuti</span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-primary btn-sm"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modalDetail"
+                                            data-nim="2310010002"
+                                            data-nama="Fajar Nugroho">
+                                        Detail
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>2310010003</td>
+                                <th scope="row">Siti Rahma</th>
+                                <td>
+                                    <span class="badge text-bg-success">Aktif</span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-primary btn-sm"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modalDetail"
+                                            data-nim="2310010003"
+                                            data-nama="Siti Rahma">
+                                        Detail
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>2310010004</td>
+                                <th scope="row">Andi Saputra</th>
+                                <td>
+                                    <span class="badge text-bg-secondary">Non-aktif</span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-primary btn-sm"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modalDetail"
+                                            data-nim="2310010004"
+                                            data-nama="Andi Saputra">
+                                        Detail
+                                    </button>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+
+<!-- SOAL 2: MODAL DETAIL MAHASISWA -->
+<div class="modal fade"
+     id="modalDetail"
+     tabindex="-1"
+     aria-labelledby="judulDetail"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="judulDetail">
+                    Detail Mahasiswa
+                </h2>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Tutup">
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">NIM</label>
+                    <p id="detailNim" class="form-control bg-light"></p>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Nama Mahasiswa</label>
+                    <p id="detailNama" class="form-control bg-light"></p>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                    Tutup
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- JAVASCRIPT BOOTSTRAP -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+// SOAL 2: MENGISI MODAL DARI DATA-*
+const modalDetail = document.getElementById('modalDetail');
+
+modalDetail.addEventListener('show.bs.modal', function(event) {
+
+    const tombol = event.relatedTarget;
+
+    const nim = tombol.dataset.nim;
+    const nama = tombol.dataset.nama;
+
+    document.getElementById('detailNim').textContent = nim;
+    document.getElementById('detailNama').textContent = nama;
+
+});
+
+
+// SOAL 3 DAN 4: PENCARIAN DAN FILTER STATUS
+const cari = document.getElementById('cari');
+const filterStatus = document.getElementById('filterStatus');
+const tbody = document.querySelector('#tabelMhs tbody');
+const infoCari = document.getElementById('infoCari');
+
+function saring() {
+
+    const kata = cari.value.trim().toLowerCase();
+    const statusDipilih = filterStatus.value;
+
+    const semuaBaris = tbody.querySelectorAll('tr');
+
+    let jumlah = 0;
+
+    semuaBaris.forEach(function(tr) {
+
+        // Hanya memeriksa kolom NIM dan Nama
+        const nim = tr.cells[0].textContent.toLowerCase();
+        const nama = tr.cells[1].textContent.toLowerCase();
+
+        // Mengambil status mahasiswa
+        const status = tr.cells[2].textContent.trim().toLowerCase();
+
+        // Pencarian NIM dan Nama
+        const cocokKata =
+            nim.includes(kata) || nama.includes(kata);
+
+        // Filter status
+        const cocokStatus =
+            statusDipilih === 'semua' || status === statusDipilih;
+
+        // Kedua kondisi harus terpenuhi
+        const tampil = cocokKata && cocokStatus;
+
+        tr.classList.toggle('d-none', !tampil);
+
+        if (tampil) {
+            jumlah++;
+        }
+
+    });
+
+    infoCari.textContent =
+        `${jumlah} dari ${semuaBaris.length} mahasiswa ditampilkan`;
+
+}
+
+
+// Event pencarian setiap kali mengetik
+cari.addEventListener('input', saring);
+
+// Event ketika pilihan status berubah
+filterStatus.addEventListener('change', saring);
+
+// Jalankan pertama kali
+saring();
+
+</script>
+
+</body>
+</html>
